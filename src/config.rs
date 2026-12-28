@@ -1021,8 +1021,8 @@ mod tests {
             (&shipped.custom_temp_label, shipped.custom_temp_decimals)
         );
         assert_eq!(defaults.clock_time_format, shipped.clock_time_format);
-        assert_eq!(defaults.network_bars_swap, shipped.network_bars_swap);
         assert_eq!(defaults.cpu_bar_mode, shipped.cpu_bar_mode);
+        assert_eq!(defaults.network_bars_swap, shipped.network_bars_swap);
     }
 
     #[test]
