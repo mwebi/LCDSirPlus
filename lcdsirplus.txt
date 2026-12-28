@@ -15,6 +15,7 @@ telemetry_interval_ms   auto          # 300
 render_interval_ms      auto          # 100
 # Main dashboard: 1 classic CPU/GPU, 2 thirds, 3 CPU/RAM + network.
 main_display            1             # 1 | 2 | 3
+network_bars_swap       0             # 0: IN top / OUT bottom | 1: OUT top / IN bottom
 preview_mode            auto          # auto | always | never
 preview_scale           4             # restart required
 start_minimized         0
@@ -34,10 +35,12 @@ slot_3  THERMALS POWER_LIMIT
 # Dual-CCD Ryzen systems can show separate Cache and Frequency CPU bars.
 # Auto detection uses Windows and CPU information; Process Lasso is not needed.
 #
+# cpu_bar_mode           combined | per_core
 # ccd_source             auto | manual
 # ccd_cache_processors   auto or logical-processor list (0,1,2 / 0-15)
 # ccd_frequency_processors
 
+cpu_bar_mode            combined
 ccd_source              auto
 ccd_cache_processors    auto
 ccd_frequency_processors auto

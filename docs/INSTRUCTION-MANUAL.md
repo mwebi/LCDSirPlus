@@ -194,8 +194,18 @@ main_display 1
 ```
 
 - `1`: CPU/RAM and GPU/VRAM halves.
-- `2`: CPU/RAM, GPU/VRAM, and outgoing/incoming thirds.
+- `2`: CPU/RAM, GPU/VRAM, and incoming/outgoing thirds.
 - `3`: CPU/RAM and incoming/outgoing halves.
+
+By default, layouts 2 and 3 place incoming (`IN` / `NET IN`) on top and
+outgoing (`OUT` / `NET OUT`) below. Set `network_bars_swap 1` to swap them so
+outgoing appears on top and incoming appears below across both layouts:
+
+```text
+network_bars_swap 0
+# or put OUT on top and IN below:
+network_bars_swap 1
+```
 
 All three keep the date/time header and four lower button slots. Set the network
 ceilings to your internet plan's downstream and upstream Mbps; LCDSirPlus does
@@ -231,6 +241,20 @@ clock_time_format HH:mm:ss
 
 Changes to `clock_time_format` and to your Windows preference apply while
 LCDSirPlus runs. The legacy `time_format` key stays ignored for compatibility.
+
+Set `cpu_bar_mode` to choose between the combined CPU bar (or automatic
+dual-CCD Cache/Frequency bars on supported CPUs, `combined`, default) and an
+auto-detected array of 1 px horizontal per-core bars (`per_core`, adapting across
+2, 4, 6, 8, and higher physical core counts in all three `main_display`
+layouts):
+
+```text
+cpu_bar_mode combined
+# or per physical core:
+cpu_bar_mode per_core
+```
+
+Changes to `cpu_bar_mode` apply while LCDSirPlus runs.
 
 Each slot is an ordered list for one physical button and preview area:
 

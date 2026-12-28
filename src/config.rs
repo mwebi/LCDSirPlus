@@ -152,6 +152,7 @@ pub struct Config {
     pub telemetry_interval: Duration,
     pub render_interval: Duration,
     pub main_display: i32,
+    pub network_bars_swap: bool,
     pub preview_mode: String,
     pub preview_scale: i32,
     pub start_minimized: bool,
@@ -165,6 +166,7 @@ pub struct Config {
     pub slots: [Vec<String>; 4],
 
     // Cache/Frequency CCD mapping (native topology; Process Lasso removed).
+    pub cpu_bar_mode: String,
     pub ccd_source: String,
     pub ccd_cache_processors: Option<Vec<u32>>,
     pub ccd_frequency_processors: Option<Vec<u32>>,
@@ -275,6 +277,7 @@ impl Default for Config {
             telemetry_interval: Duration::from_millis(300),
             render_interval: Duration::from_millis(100),
             main_display: 1,
+            network_bars_swap: false,
             preview_mode: "auto".into(),
             preview_scale: 4,
             start_minimized: false,
@@ -289,6 +292,7 @@ impl Default for Config {
                 DEFAULT_SLOTS[2].iter().map(|s| s.to_string()).collect(),
                 DEFAULT_SLOTS[3].iter().map(|s| s.to_string()).collect(),
             ],
+            cpu_bar_mode: "combined".into(),
             ccd_source: "auto".into(),
             ccd_cache_processors: None,
             ccd_frequency_processors: None,
@@ -461,6 +465,9 @@ pub fn validate(c: &Config) -> Result<(), String> {
     }
     if c.date_format.is_empty() || c.time_format.is_empty() {
         return Err("date_format and time_format cannot be empty".into());
+    }
+    if !matches!(c.cpu_bar_mode.as_str(), "combined" | "per_core") {
+        return Err("cpu_bar_mode must be combined or per_core".into());
     }
     if !matches!(c.ccd_source.as_str(), "auto" | "manual") {
         return Err("ccd_source must be auto or manual".into());
@@ -1014,6 +1021,25 @@ mod tests {
             (&shipped.custom_temp_label, shipped.custom_temp_decimals)
         );
         assert_eq!(defaults.clock_time_format, shipped.clock_time_format);
+        assert_eq!(defaults.network_bars_swap, shipped.network_bars_swap);
+        assert_eq!(defaults.cpu_bar_mode, shipped.cpu_bar_mode);
+    }
+
+    #[test]
+    fn cpu_bar_mode_accepts_combined_and_per_core_only() {
+        let mut cfg = Config::default();
+        assert_eq!(cfg.cpu_bar_mode, "combined");
+        assert!(validate(&cfg).is_ok());
+        cfg.cpu_bar_mode = "per_core".into();
+        assert!(validate(&cfg).is_ok());
+        for invalid in ["", "per-core", "PER_CORE", "auto", "dual", "cores"] {
+            cfg.cpu_bar_mode = invalid.into();
+            let err = validate(&cfg).unwrap_err();
+            assert!(
+                err.contains("cpu_bar_mode"),
+                "unexpected error for {invalid:?}: {err}"
+            );
+        }
     }
 
     #[test]

@@ -68,6 +68,7 @@ For display message meanings and setup tasks, see the
 | `telemetry_interval_ms` | `300` (`auto`) | `100..10000` | Fast reading interval. |
 | `render_interval_ms` | `100` (`auto`) | `25..5000` | Screen update interval. |
 | `main_display` | `1` | integer `1`, `2`, or `3` | Main layout. |
+| `network_bars_swap` | `0` | boolean | Main-display network bar order (`0` = IN on top and OUT below; `1` = OUT on top and IN below in layouts 2 and 3). |
 | `preview_mode` | `auto` | `auto`, `always`, `never` | Initial preview visibility. |
 | `preview_scale` | `4` | integer `1..10`; restart required | Preview size. |
 | `start_minimized` | `0` | boolean | Do not automatically show preview at startup. |
@@ -86,8 +87,8 @@ setting.
 Layouts are fixed:
 
 - `1`: CPU/RAM and GPU/VRAM halves.
-- `2`: CPU/RAM, GPU/VRAM, and outgoing/incoming thirds.
-- `3`: CPU/RAM and incoming/outgoing halves.
+- `2`: CPU/RAM, GPU/VRAM, and incoming/outgoing thirds (set `network_bars_swap 1` for outgoing/incoming).
+- `3`: CPU/RAM and incoming/outgoing halves (set `network_bars_swap 1` for outgoing/incoming).
 
 Layouts 2 and 3 scale inbound/IN bars with
 `network_graph_ceiling_download_mbps` and outbound/OUT bars with
@@ -111,6 +112,7 @@ the canonical [51-value button option reference](../modules.md) and the manual's
 
 | Key | Default | Accepted value or constraint | What it controls |
 |---|---|---|---|
+| `cpu_bar_mode` | `combined` | `combined`, `per_core` | Existing combined/dual-CCD CPU bar or per-core 1 px horizontal bars (auto-detected physical cores). |
 | `ccd_source` | `auto` | `auto`, `manual` | Automatic CPU-domain detection or manual lists. |
 | `ccd_cache_processors` | `auto` | `auto` or logical processor list such as `0,1,2` or `0-15`; each `0..63` | Cache-domain list in manual mode. |
 | `ccd_frequency_processors` | `auto` | Same list syntax and range; cannot overlap cache list | Frequency-domain list in manual mode. |
